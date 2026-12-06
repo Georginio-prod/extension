@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Meet Traducteur</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 360px; margin: 0; padding: 14px;
+      font: 13px/1.4 "Google Sans", Roboto, system-ui, sans-serif;
+      color: #202124; background: #fff;
+    }
+    h1 { font-size: 15px; margin: 0 0 2px; }
+    .sub { color: #5f6368; font-size: 12px; margin: 0 0 12px; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5f6368; margin: 16px 0 6px; }
+    label.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; cursor: pointer; }
+    label.row span small { display: block; color: #5f6368; font-size: 11px; }
+    input[type="checkbox"] { width: 16px; height: 16px; accent-color: #1a73e8; flex: none; }
+    select, input[type="range"] { flex: none; }
+    select { padding: 4px 6px; border-radius: 6px; border: 1px solid #dadce0; font: inherit; }
+    .sessions { max-height: 220px; overflow-y: auto; border: 1px solid #e8eaed; border-radius: 8px; }
+    .session { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #f1f3f4; }
+    .session:last-child { border-bottom: 0; }
+    .session .info { flex: 1; min-width: 0; }
+    .session .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .session .meta { color: #5f6368; font-size: 11px; }
+    button {
+      border: 0; border-radius: 6px; padding: 5px 8px; cursor: pointer;
+      font: inherit; font-size: 12px; background: #e8f0fe; color: #1967d2;
+    }
+    button:hover { background: #d2e3fc; }
+    button.del { background: #fce8e6; color: #c5221f; }
+    button.del:hover { background: #fad2cf; }
+    .none { color: #5f6368; padding: 10px; text-align: center; }
+    .hint { color: #5f6368; font-size: 11px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Meet Traducteur EN → FR</h1>
+  <p class="sub">Les sous-titres anglais de Google Meet, traduits en direct.</p>
+
+  <h2>Réglages</h2>
+  <label class="row"><span>Panneau de traduction activé</span><input type="checkbox" id="enabled"></label>
+  <label class="row"><span>Afficher aussi le texte anglais<small>Utile pour apprendre le vocabulaire</small></span><input type="checkbox" id="showEnglish"></label>
+  <label class="row"><span>Masquer les sous-titres de Meet<small>Pour ne voir que le panneau</small></span><input type="checkbox" id="hideNative"></label>
+  <label class="row"><span>Activer les sous-titres automatiquement<small>Au début de chaque réunion</small></span><input type="checkbox" id="autoCaptions"></label>
+  <label class="row"><span>Ne pas traduire mes propres paroles</span><input type="checkbox" id="ignoreSelf"></label>
+  <label class="row"><span>Sauvegarder les transcriptions</span><input type="checkbox" id="saveTranscripts"></label>
+  <label class="row"><span>Taille du texte <b id="fontSizeVal"></b></span><input type="range" id="fontSize" min="12" max="40" step="1"></label>
+  <label class="row">
+    <span>Moteur de traduction<small>Auto = Chrome hors-ligne si prêt, sinon Google</small></span>
+    <select id="engine">
+      <option value="auto">Auto</option>
+      <option value="builtin">Chrome (hors-ligne)</option>
+      <option value="google">Google Traduction</option>
+    </select>
+  </label>
+
+  <h2>Mes réunions</h2>
+  <div class="sessions" id="sessions"><div class="none">Aucune réunion enregistrée pour l’instant.</div></div>
+
+  <p class="hint">Dans Meet : touche <b>C</b> pour les sous-titres, puis langue des sous-titres = <b>English</b>.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
