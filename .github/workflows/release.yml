@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - 'v*'
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -29,10 +31,16 @@ jobs:
           cp -r manifest.json background.js content.js popup.html popup.js icons README.md LICENSE dist/meet-traducteur/
           cd dist && zip -r "meet-traducteur-${GITHUB_REF_NAME}.zip" meet-traducteur
 
-      - name: Créer la release
+      - name: Créer la release ou y ajouter le zip
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "dist/meet-traducteur-${GITHUB_REF_NAME}.zip" \
-            --title "Meet Traducteur $GITHUB_REF_NAME" \
-            --notes "Télécharge le zip ci-dessous, décompresse-le et charge le dossier dans chrome://extensions. Voir CHANGELOG.md pour le détail."
+          ZIP="dist/meet-traducteur-${GITHUB_REF_NAME}.zip"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # Release créée depuis le site GitHub : on y attache le zip
+            gh release upload "$GITHUB_REF_NAME" "$ZIP" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$ZIP" \
+              --title "Meet Traducteur $GITHUB_REF_NAME" \
+              --notes "Télécharge le zip ci-dessous, décompresse-le et charge le dossier dans chrome://extensions. Voir CHANGELOG.md pour le détail."
+          fi
